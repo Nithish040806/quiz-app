@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+        button {
+            background: #ffcc00;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffdd55;
+        }
+
+        .option {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎓 Online Quiz Application</h1>
+        <div id="quiz-box"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Which language is used for styling web pages?",
+                options: ["HTML", "CSS", "Python", "C++"],
+                answer: 1
+            },
+            {
+                question: "Which tag is used for the largest heading?",
+                options: ["<h6>", "<h1>", "<p>", "<title>"],
+                answer: 1
+            },
+            {
+                question: "JavaScript is ______.",
+                options: ["A database", "A scripting language", "An OS", "A compiler"],
+                answer: 1
+            },
+            {
+                question: "Which HTML attribute is used to add an image?",
+                options: ["src", "link", "href", "img"],
+                answer: 0
+            }
+        ];
+
+        let index = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            if (index >= quizData.length) {
+                return showResult();
+            }
+
+            const quizBox = document.getElementById("quiz-box");
+
+            quizBox.innerHTML = `
+                <h2>Q${index + 1}. ${quizData[index].question}</h2>
+                <div class="option" onclick="selectOption(0)">${quizData[index].options[0]}</div>
+                <div class="option" onclick="selectOption(1)">${quizData[index].options[1]}</div>
+                <div class="option" onclick="selectOption(2)">${quizData[index].options[2]}</div>
+                <div class="option" onclick="selectOption(3)">${quizData[index].options[3]}</div>
+            `;
+        }
+
+        function selectOption(selected) {
+            if (selected === quizData[index].answer) {
+                score++;
+            }
+            index++;
+            loadQuestion();
+        }
+
+        function showResult() {
+            const quizBox = document.getElementById("quiz-box");
+            quizBox.innerHTML = `
+                <h2>Your Score: ${score} / ${quizData.length}</h2>
+                <button onclick="restartQuiz()">Restart Quiz</button>
+            `;
+        }
+
+        function restartQuiz() {
+            score = 0;
+            index = 0;
+            loadQuestion();
+        }
+
+        // start quiz
+        loadQuestion();
+    </script>
+
+</body>
+</html>
